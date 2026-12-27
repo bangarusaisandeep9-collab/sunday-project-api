@@ -1,0 +1,6 @@
+%dw 2.0
+
+type auto_edbb96ce_b216_4f66_b084_916204131f97_Output_Payload = {|  |} {"class": "java.lang.Object",
+"typeAlias": "Object",
+"typeId": "java.lang.Object"}
+

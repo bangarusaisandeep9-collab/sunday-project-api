@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_edbb96ce_b216_4f66_b084_916204131f97_Input_Payload = {| messeage: String |}
+

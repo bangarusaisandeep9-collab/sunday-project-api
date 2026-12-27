@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="2366d687-5b65-4052-837d-5e989ee72e28" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="sunday-project-apiFlow" doc:id="8a7fc37f-6640-4e60-baa0-b9a53feb970e" >
+		<http:listener doc:name="Listener" doc:id="9555c71a-8ed8-4818-97e1-f85bde6cc5ea" config-ref="HTTP_Listener_config" path="/test"/>
+		<logger level="INFO" doc:name="Logger" doc:id="e8a152c7-82d3-40eb-a5bc-fab145f57f5f" message="-----start-----"/>
+		<ee:transform doc:name="Transform Message" doc:id="0bef298f-7c0e-4933-9848-4404819c49c5">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"messeage": "sandeep"
+}]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="variableone" ><![CDATA[100]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<flow-ref doc:name="Flow Reference" doc:id="dd48b2c7-9342-4a62-9cd6-a55bc412af7c" name="privateFlow"/>
+		<set-variable value="1000" doc:name="Set Variable" doc:id="e44f12a4-0dc7-46b5-a152-8d0f4b9e50ad" variableName="prasad"/>
+		<http:request method="GET" doc:name="Request" doc:id="7b7af50c-7802-47f8-aba8-a9262cc73546" url="https://reqres.in/api/users?page=2" target="payload"/>
+		<logger level="INFO" doc:name="Logger" doc:id="6f656b99-d6b1-4efe-8cd6-39cef7ca9d90" message="----completed-----"/>
+	</flow>
+	<flow name="privateFlow" doc:id="edbb96ce-b216-4f66-b084-916204131f97" >
+		<logger level="INFO" doc:name="Logger" doc:id="ff1224ce-1f6b-4a8c-8c53-ef50a33b65a5" message="------start flow-----"/>
+		<ee:transform doc:name="Transform Message" doc:id="0e3c6ad6-de8e-43ec-a8d9-805574d49923">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "sai"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<flow-ref doc:name="Flow Reference" doc:id="b1097320-8452-4f50-b11b-6d4e1242873c" name="Sub_Flow"/>
+		<logger level="INFO" doc:name="Logger" doc:id="467d5cda-c4bd-4d36-9923-fba0af5fef22" message="-----end-----"/>
+	</flow>
+	<sub-flow name="Sub_Flow" doc:id="79262af9-353a-49f8-b0b0-3b188577f42b" >
+		<logger level="INFO" doc:name="Logger" doc:id="48b7edca-d253-4e37-b7b3-14e53ed2b65d" message="------start sub flow------"/>
+		<ee:transform doc:name="Transform Message" doc:id="6a6e8e4d-46a3-48d6-af06-0619c6ec13dd">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "mulesoft"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</sub-flow>
+</mule>
